@@ -1,0 +1,8 @@
+streamlit
+pandas
+plotly
+folium
+streamlit-folium
+requests
+python-dotenv
+dnotifier>=1.0.18

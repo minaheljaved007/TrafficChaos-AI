@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+.env
+*.pyc
+smart_traffic.db
