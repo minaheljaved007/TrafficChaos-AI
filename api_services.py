@@ -2,16 +2,31 @@ import os
 import requests
 import asyncio
 import sys
+import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
 ISLAMABAD = (33.6844, 73.0479)
 
 
+def get_dnotifier_credentials():
+    app_id = os.getenv("DNOTIFIER_APP_ID")
+    app_secret = os.getenv("DNOTIFIER_APP_SECRET")
+
+    try:
+        app_id = app_id or st.secrets.get("DNOTIFIER_APP_ID", None)
+        app_secret = app_secret or st.secrets.get("DNOTIFIER_APP_SECRET", None)
+    except Exception:
+        pass
+
+    return app_id, app_secret
+
+
 def get_dnotifier_status():
     """Connect to DNotifier with server-side credentials and return connection status."""
-    app_id = os.getenv("DNOTIFIER_APP_ID", "").strip()
-    secret = os.getenv("DNOTIFIER_APP_SECRET", os.getenv("DNOTIFIER_SECRET", "")).strip()
+    app_id, app_secret = get_dnotifier_credentials()
+    app_id = (app_id or "").strip()
+    secret = (app_secret or "").strip()
 
     if not app_id or not secret:
         return {
